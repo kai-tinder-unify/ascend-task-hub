@@ -9,20 +9,21 @@ const navClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link');
 
 export default function App() {
   return (
-    <div className="app">
-      <header className="header">
-        <h1>Ascend Task Hub</h1>
-        <p className="tagline">Tracking peer support across the onboarding program</p>
+    <>
+      <header className="site-header">
+        <div className="site-header-inner">
+          <h1>Ascend Task Hub</h1>
+          <p className="tagline">Tracking peer support across the onboarding program</p>
+          <nav className="nav">
+            <NavLink to="/tasks" className={navClass}>Task List</NavLink>
+            <NavLink to="/new" className={navClass}>New Task</NavLink>
+            <NavLink to="/supporters" className={navClass}>Supporters</NavLink>
+            <NavLink to="/supported" className={navClass}>Supported People</NavLink>
+          </nav>
+        </div>
       </header>
 
-      <nav className="nav">
-        <NavLink to="/tasks" className={navClass}>Task List</NavLink>
-        <NavLink to="/new" className={navClass}>New Task</NavLink>
-        <NavLink to="/supporters" className={navClass}>Supporters</NavLink>
-        <NavLink to="/supported" className={navClass}>Supported People</NavLink>
-      </nav>
-
-      <main className="main">
+      <main className="app-body">
         <Routes>
           <Route path="/" element={<Navigate to="/tasks" replace />} />
           <Route path="/tasks" element={<TaskList />} />
@@ -31,6 +32,6 @@ export default function App() {
           <Route path="/supported" element={<SupportedDashboard />} />
         </Routes>
       </main>
-    </div>
+    </>
   );
 }
