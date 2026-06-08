@@ -1,0 +1,8 @@
+node_modules/
+backend/ascend.db
+frontend/build/
+.DS_Store
+*.log
+
+# Local Claude Code settings (personal, not shared)
+.claude/settings.local.json
