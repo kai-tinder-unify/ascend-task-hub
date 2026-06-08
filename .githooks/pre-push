@@ -1,0 +1,30 @@
+#!/bin/sh
+#
+# Blocks direct pushes to the protected production branch (main).
+# Day-to-day work happens on 'dev'; changes reach 'main' via a pull request.
+#
+# This is a local safety net (server-side branch protection requires GitHub Pro
+# on private repos). To bypass in a genuine emergency:  git push --no-verify
+#
+# Enable this hook in a fresh clone with:
+#   git config core.hooksPath .githooks
+
+protected_branch="main"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/"$protected_branch")
+      echo "" >&2
+      echo "  ✗ Direct pushes to '$protected_branch' are blocked." >&2
+      echo "    Open a pull request from 'dev' instead:" >&2
+      echo "      git checkout dev && git push" >&2
+      echo "      then merge dev -> main on GitHub." >&2
+      echo "" >&2
+      echo "    Emergency override: git push --no-verify" >&2
+      echo "" >&2
+      exit 1
+      ;;
+  esac
+done
+
+exit 0
